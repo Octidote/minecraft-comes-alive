@@ -1,0 +1,64 @@
+MCA Reborn #1461 on dev/1.20.1 at 4b6ed45
+Windows, Java 17, isolated Fabric client. Required mods from the issue log only.
+
+- cardinal-components 5.2.3
+- cicada 0.14.3+1.20.1
+- create 6.0.8.1+build.1744-mc1.20.1
+- fabric-api 0.92.12+1.20.1
+- fabricloader 0.19.5
+- java 17
+- mca 7.7.3+1.20.1
+- minecraft 1.20.1
+- railways 1.7.3+fabric-mc1.20.1
+- showmeyourskin 1.9.0+1.20
+
+Release SHA256 aab352ecb38392b380c1b6f7f767ea00a0224fa3a978cfeac292702156de63fe
+Patched Fabric SHA256 3d25c5c718cd92504b106d292cfbf2d84f87101b51e3f91058391162b1f6d121
+
+7.7.3 release startup, no test probe
+java.lang.NullPointerException: Cannot invoke "java.util.function.Function.apply(Object)" because "this.equippedStackSupplier" is null
+	at nl.enjarai.showmeyourskin.client.cursed.DummyClientPlayerEntity.method_6118(DummyClientPlayerEntity.java:112) ~[show-me-your-skin.jar:?]
+	at com.railwayteam.railways.content.conductor.ConductorEntity.isPlayerDisguised(ConductorEntity.java:131) ~[create-steam-n-rails.jar:?]
+	at net.minecraft.class_1657.handler$cbe000$railways$shrinkConductorPlayer(class_1657.java:6916) ~[client-intermediary.jar:?]
+	at net.minecraft.class_1657.method_18377(class_1657.java:2194) ~[client-intermediary.jar:?]
+	at net.minecraft.class_1297.method_18382(class_1297.java:2989) ~[client-intermediary.jar:?]
+	at net.minecraft.class_742.handler$bil000$mca$refreshDimensionsAfterConstruction(class_742.java:1513) ~[client-intermediary.jar:?]
+	at net.minecraft.class_742.<init>(class_742.java:44) ~[client-intermediary.jar:?]
+	at net.minecraft.class_746.<init>(class_746.java:155) ~[client-intermediary.jar:?]
+	at nl.enjarai.showmeyourskin.client.cursed.DummyClientPlayerEntity.<init>(DummyClientPlayerEntity.java:46) ~[show-me-your-skin.jar:?]
+	at nl.enjarai.showmeyourskin.client.cursed.DummyClientPlayerEntity$1.<init>(DummyClientPlayerEntity.java:36) ~[show-me-your-skin.jar:?]
+	at nl.enjarai.showmeyourskin.client.cursed.DummyClientPlayerEntity.getInstance(DummyClientPlayerEntity.java:36) ~[show-me-your-skin.jar:?]
+	at nl.enjarai.showmeyourskin.ShowMeYourSkinClient.lambda$onInitializeClient$1(ShowMeYourSkinClient.java:42) ~[show-me-your-skin.jar:?]
+
+nomca reached TitleScreen (class_442), block atlas loaded. 1914:             1            208  net.minecraft.class_442
+noskin reached TitleScreen (class_442), block atlas loaded. 1931:             1            208  net.minecraft.class_442
+fixed reached TitleScreen (class_442), block atlas loaded. 1985:             1            208  net.minecraft.class_442
+
+alone-probe-before
+MCA1461 title reached
+MCA1461 local joined 0.6 x 1.8
+java.lang.IllegalStateException: MCA called into uninitialized subclass
+
+alone-probe-fixed
+MCA1461 title reached
+MCA1461 local joined 0.6 x 1.8
+MCA1461 before add 0.6 x 1.8
+MCA1461 after add 0.5 x 1.5 MCA refreshes=1
+MCA1461 PASS
+
+compat-probe-fixed
+MCA1461 title reached
+MCA1461 local joined 0.6 x 1.8
+MCA1461 before add 0.6 x 1.8
+MCA1461 after add 0.5 x 1.5 MCA refreshes=1
+MCA1461 PASS
+
+alone-dimension-fixed
+MCA1461 overworld size 0.216 x 0.5184
+MCA1461 nether size 0.216 x 0.5184 recreated=true
+MCA1461 PASS
+
+The join probe intentionally throws if MCA refreshes dimensions before the test subclass finishes construction.
+The dimension probe uses cached MCA player data with hitbox scaling enabled and a command to change dimensions.
+Gradle :fabric:build (JDK 25, external UTF-8 Javadoc setting) BUILD SUCCESSFUL in 1m 2s
+Gradle :forge:build (JDK 25, external UTF-8 Javadoc setting) BUILD SUCCESSFUL in 32s
